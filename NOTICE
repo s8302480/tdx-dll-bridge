@@ -1,0 +1,25 @@
+NOTICE — 第三方组件与出处
+
+本项目 (tdx-dll-bridge) 仅包含原创的 DLL 调用桥接代码、实验研究文档与公式修正,
+不含任何第三方 DLL 二进制文件或未经授权的源码。上游项目:
+
+1. chanlun-engine (缠论指标引擎)
+   https://github.com/chanlunym666/chanlun-engine
+   License: MIT (Copyright (c) 属于其原作者)
+   * formulas/ 中的主图公式修正版基于该项目官方公式修改 (修正 4 处赋值行
+     带画线属性的通达信语法错误), 依 MIT 许可发布并在文件头注明出处。
+   * 运行修正版公式需自行从上述仓库获取其 DLL 插件 (slzs_chanlun*.dll)
+     并按其文档绑定到通达信 DLL 槽位。
+
+2. rust-chan
+   https://github.com/chan2zen/rust-chan
+   License: 以原仓库为准 (本仓库发布时未能确认, 故不包含其任何公式/二进制,
+   仅在研究文档中作为实测引擎之一引用)。
+
+3. 通达信 (TDX)
+   通达信为商业软件, 归属其权利人。本项目仅实现其公开的插件调用协议
+   (RegisterTdxFunc / TDXDLLx 约定) 以便用户调用自己合法安装的插件,
+   与通达信官方无关联。
+
+免责声明: 本项目仅供技术研究, 输出为上游插件的原始计算结果,
+不构成任何投资建议。

@@ -1,0 +1,9 @@
+{chanlun-engine 二三卖选股  公式名: CE二三卖选股  类型: 条件选股  依赖: DLL3(band3=slzs_chanlun_v12.dll)}
+{接口: TDXDLL3(37,HIGH,LOW,2)=大二卖  TDXDLL3(37,HIGH,LOW,4)=大三卖  输出>0=信号}
+{窗口2日: 兼容盘后/早晨跑, 板块覆盖写入, 第3天自然失效}
+{故意不加ST过滤: 持仓股变ST该卖就卖; 一卖(N=14)未回测不接入}
+{重要: 选股对话框必须勾选"前复权数据", 未复权下信号灭绝(除权跳空破坏结构)}
+{定位: rust-chan版(ZEN二三卖选股)信号过稀(0.09次/票/年)几乎不触发, 本版密度高约25倍, 作为活跃卖点通道测试}
+ES:=TDXDLL3(37,HIGH,LOW,2)>0;
+TS:=TDXDLL3(37,HIGH,LOW,4)>0;
+XG:COUNT(ES,2)>0 OR COUNT(TS,2)>0;
